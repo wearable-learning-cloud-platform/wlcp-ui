@@ -333,7 +333,16 @@ sap.ui.controller("org.wlcp.wlcp-ui.controller.VirtualDevice", {
 		var that = this;
 	    this.connectionResultSubscription = this.stompClient.subscribe("/subscription/connectionResult/" + gameInstanceId + "/" + this.username + "/" + team + "/" + player, function(response) {
 	    	var jsonResponse = JSON.parse(response.body);
-	    	if(jsonResponse.code == "FAIL") { 
+	    	if(jsonResponse.code == "ENDED") {
+				// The game stopped before this join reached it. Say so instead of waiting.
+				that.connectionResultSubscription.unsubscribe();
+				var endedNav = sap.ui.getCore().byId("container-wlcp-ui---virtualDevice--virtualDeviceNavContainer");
+				endedNav.to(sap.ui.getCore().byId("container-wlcp-ui---virtualDevice--selectGameInstance"));
+				sap.m.MessageBox.error(sap.ui.getCore().getModel("i18n").getResourceBundle().getText("gamePlayer.gameEnded"));
+				that.closeBusyDialog();
+				return;
+	    	}
+	    	if(jsonResponse.code == "FAIL") {
 				var navContainer = sap.ui.getCore().byId("container-wlcp-ui---virtualDevice--virtualDeviceNavContainer");
 				navContainer.to(sap.ui.getCore().byId("container-wlcp-ui---virtualDevice--selectGameInstance"));
 				sap.m.MessageBox.error("That team and player are taken! Someone else may have taken it before you.");
