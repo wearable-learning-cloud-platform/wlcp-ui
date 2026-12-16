@@ -130,7 +130,7 @@
 					<Page id="noTransition" showHeader="false" enableScrolling="false">
 						<FlexBox height="100%" wrap="Wrap" alignItems="Center" justifyContent="Center">
 							<items>
-								<Text class="noStateNoTransition" text="No Transition"/>
+								<Text class="noStateNoTransition" text="{i18n>gamePlayer.noTransition}"/>
 							</items>
 						</FlexBox>
 					</Page>
